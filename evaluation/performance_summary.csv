@@ -1,0 +1,8 @@
+metric,value,unit
+cache_hits,4,accesses
+cache_misses,1,accesses
+cache_hit_rate,80,percent
+hit_exec_helper,2,clock_cycles
+miss_exec_helper,2,clock_cycles
+full_read_sequence_average,11,clock_cycles
+refill_sequence,6.5,clock_cycles

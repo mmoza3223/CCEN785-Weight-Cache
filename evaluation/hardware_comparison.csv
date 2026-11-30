@@ -1,0 +1,3 @@
+design,generic_cells,flip_flops,maximum_weights
+INT8_baseline,1228,228,16
+Mixed_precision,1403,236,64

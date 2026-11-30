@@ -160,6 +160,19 @@ async def test_weight_cache(dut):
     assert await read_result(dut) == 1, (
         "INT4 unpacking failed"
     )
+
+    # Verify all four upper INT4 weight positions (indices 4–7).
+    await address(dut, 4, 4)
+    await execute(dut)
+    assert await read_result(dut) == 0, "INT4 index 4 failed"
+
+    for idx in (5, 6, 7):
+        await address(dut, 4, idx)
+        await execute(dut)
+        assert await read_result(dut) == 0, f"INT4 index {idx} failed"
+
+    dut._log.info("PASS: INT4 indices 4-7")
+
     dut._log.info("PASS: INT4 unpacking")
 
     # TEST 5: INT2 signed unpacking.

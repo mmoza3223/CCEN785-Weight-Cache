@@ -190,7 +190,7 @@ module tt_um_weight_cache (
 
                                     if ((lookup_mode == 2'b00 && weight_index < 16) ||
                                         (lookup_mode == 2'b01 &&
-                                         weight_index < 4) ||
+                                         weight_index < 8) ||
                                         (lookup_mode == 2'b10 &&
                                          weight_index < 4)) begin
                                         result_reg <= selected_weight;

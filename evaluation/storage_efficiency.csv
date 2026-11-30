@@ -1,0 +1,4 @@
+precision,bits_per_weight,weights_per_line,total_weights,capacity_vs_int8
+INT2,2,16,64,4.0x
+INT4,4,8,32,2.0x
+INT8,8,4,16,1.0x
