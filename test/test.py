@@ -1,40 +1,219 @@
-# SPDX-FileCopyrightText: © 2024 Tiny Tapeout
-# SPDX-License-Identifier: Apache-2.0
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import ClockCycles
+from cocotb.triggers import ClockCycles, FallingEdge, Timer
+
+NOP = 0
+CONFIG = 1
+LOAD = 2
+EXEC = 3
+READ = 4
+CLEAR = 5
+
+INT2 = 0
+INT4 = 1
+INT8 = 2
+
+
+async def send(dut, op, data=0, mode=0, start=0, last=0):
+    await FallingEdge(dut.clk)
+
+    dut.ui_in.value = (
+        (op << 5)
+        | (mode << 3)
+        | (1 << 2)
+        | (last << 1)
+        | start
+    )
+    dut.uio_in.value = data
+
+    await ClockCycles(dut.clk, 1)
+    await FallingEdge(dut.clk)
+
+    dut.ui_in.value = 0
+    dut.uio_in.value = 0
+
+
+async def address(dut, addr, index=0):
+    await send(dut, CONFIG, addr & 255, start=1)
+    await send(dut, CONFIG, (addr >> 8) & 1, last=1)
+    await send(dut, CONFIG, index)
+
+
+async def refill(dut, mode, values):
+    assert len(values) == 8
+
+    # Send eight consecutive LOAD bytes.
+    # The cache must not receive idle cycles during refill.
+    for i, value in enumerate(values):
+        await FallingEdge(dut.clk)
+
+        dut.ui_in.value = (
+            (LOAD << 5)
+            | (mode << 3)
+            | (1 << 2)
+            | (int(i == 7) << 1)
+            | int(i == 0)
+        )
+        dut.uio_in.value = value
+
+        await ClockCycles(dut.clk, 1)
+
+    await FallingEdge(dut.clk)
+    dut.ui_in.value = 0
+    dut.uio_in.value = 0
+
+
+async def execute(dut):
+    await send(dut, EXEC)
+    return int(dut.uo_out.value)
+
+
+async def read_result(dut):
+    await send(dut, READ)
+
+    # Allow the turnaround state to finish.
+    await ClockCycles(dut.clk, 1)
+    await Timer(1, unit="ns")
+
+    assert int(dut.uio_oe.value) == 255, (
+        "Output enable failed"
+    )
+
+    value = int(dut.uio_out.value)
+
+    await ClockCycles(dut.clk, 1)
+    await Timer(1, unit="ns")
+
+    return value
 
 
 @cocotb.test()
-async def test_project(dut):
-    dut._log.info("Start")
+async def test_weight_cache(dut):
+    cocotb.start_soon(
+        Clock(dut.clk, 10, unit="us").start()
+    )
 
-    # Set the clock period to 10 us (100 KHz)
-    clock = Clock(dut.clk, 10, unit="us")
-    cocotb.start_soon(clock.start())
-
-    # Reset
-    dut._log.info("Reset")
     dut.ena.value = 1
     dut.ui_in.value = 0
     dut.uio_in.value = 0
     dut.rst_n.value = 0
-    await ClockCycles(dut.clk, 10)
+
+    await ClockCycles(dut.clk, 5)
+    await FallingEdge(dut.clk)
     dut.rst_n.value = 1
+    await ClockCycles(dut.clk, 2)
 
-    dut._log.info("Test project behavior")
+    # TEST 1: Reset invalidates cache.
+    await address(dut, 3, 0)
+    status = await execute(dut)
 
-    # Set the input values you want to test
-    dut.ui_in.value = 20
-    dut.uio_in.value = 30
+    assert status & 0x20, (
+        "Reset miss test failed"
+    )
+    dut._log.info("PASS: Reset and cache miss")
 
-    # Wait for one clock cycle to see the output values
-    await ClockCycles(dut.clk, 1)
+    # TEST 2: INT8 refill and signed weight.
+    await refill(
+        dut, INT8,
+        [255, 2, 3, 4, 5, 6, 7, 8]
+    )
 
-    # The following assersion is just an example of how to check the output values.
-    # Change it to match the actual expected output of your module:
-    assert dut.uo_out.value == 50
+    await address(dut, 3, 0)
+    status = await execute(dut)
 
-    # Keep testing the module by changing the input values, waiting for
-    # one or more clock cycles, and asserting the expected output values.
+    assert status & 0x10, (
+        "INT8 hit failed"
+    )
+
+    assert await read_result(dut) == 255, (
+        "INT8 signed weight failed"
+    )
+    dut._log.info("PASS: INT8 refill and hit")
+
+    # TEST 3: INT8 last weight.
+    await address(dut, 3, 7)
+    await execute(dut)
+
+    assert await read_result(dut) == 8, (
+        "INT8 index test failed"
+    )
+    dut._log.info("PASS: INT8 indexing")
+
+    # TEST 4: INT4 signed unpacking.
+    await address(dut, 4, 0)
+
+    await refill(
+        dut, INT4,
+        [0x1F, 0, 0, 0, 0, 0, 0, 0]
+    )
+
+    await execute(dut)
+
+    assert await read_result(dut) == 255, (
+        "INT4 sign extension failed"
+    )
+
+    await address(dut, 4, 1)
+    await execute(dut)
+
+    assert await read_result(dut) == 1, (
+        "INT4 unpacking failed"
+    )
+    dut._log.info("PASS: INT4 unpacking")
+
+    # TEST 5: INT2 signed unpacking.
+    await address(dut, 5, 0)
+
+    await refill(
+        dut, INT2,
+        [0x0B, 0, 0, 0, 0, 0, 0, 0]
+    )
+
+    await execute(dut)
+
+    assert await read_result(dut) == 255, (
+        "INT2 sign extension failed"
+    )
+
+    await address(dut, 5, 1)
+    await execute(dut)
+
+    assert await read_result(dut) == 254, (
+        "INT2 unpacking failed"
+    )
+    dut._log.info("PASS: INT2 unpacking")
+
+    # TEST 6: Tag conflict.
+    await address(dut, 11, 0)
+    status = await execute(dut)
+
+    assert status & 0x20, (
+        "Tag conflict test failed"
+    )
+    dut._log.info("PASS: Tag conflict")
+
+    # TEST 7: Invalid INT8 weight index.
+    await address(dut, 3, 8)
+    status = await execute(dut)
+
+    assert status & 0x08, (
+        "Invalid index test failed"
+    )
+    dut._log.info("PASS: Invalid weight index")
+
+    # TEST 8: Clear invalidates cache.
+    await send(dut, CLEAR, start=1)
+
+    await address(dut, 4, 0)
+    status = await execute(dut)
+
+    assert status & 0x20, (
+        "Cache clear test failed"
+    )
+    dut._log.info("PASS: Cache clear")
+
+    dut._log.info(
+        "ALL WEIGHT CACHE FUNCTIONAL TESTS PASSED"
+    )
+
