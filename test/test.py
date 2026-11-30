@@ -185,7 +185,7 @@ async def test_weight_cache(dut):
     dut._log.info("PASS: INT2 unpacking")
 
     # TEST 6: Tag conflict.
-    await address(dut, 11, 0)
+    await address(dut, 7, 0)
     status = await execute(dut)
 
     assert status & 0x20, (

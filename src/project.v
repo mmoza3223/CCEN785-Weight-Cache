@@ -12,7 +12,7 @@ module tt_um_weight_cache (
     input  wire       rst_n
 );
 
-    // Initial architecture: 8 lines x 64 data bits.
+    // Initial architecture: 4 lines x 64 data bits.
     // Precision: 00=INT2, 01=INT4, 10=INT8.
 
     localparam [2:0]
@@ -36,10 +36,10 @@ module tt_um_weight_cache (
     wire last_cmd = ui_in[1];
     wire start_cmd = ui_in[0];
 
-    reg [63:0] data_mem [0:7];
-    reg [5:0] tag_mem [0:7];
-    reg [1:0] fmt_mem [0:7];
-    reg [7:0] valid_mem;
+    reg [63:0] data_mem [0:3];
+    reg [5:0] tag_mem [0:3];
+    reg [1:0] fmt_mem [0:3];
+    reg [3:0] valid_mem;
 
     reg [8:0] address_reg;
     reg [4:0] weight_index;
@@ -61,14 +61,14 @@ module tt_um_weight_cache (
     reg [7:0] selected_weight;
     reg [63:0] shifted_line;
 
-    reg [2:0] lookup_index;
+    reg [1:0] lookup_index;
     reg [5:0] lookup_tag;
     reg [1:0] lookup_mode;
 
     integer i;
 
-    wire [2:0] address_index = address_reg[2:0];
-    wire [5:0] address_tag = address_reg[8:3];
+    wire [1:0] address_index = address_reg[1:0];
+    wire [5:0] address_tag = address_reg[7:2];
 
     wire ready = (state == S_IDLE);
     wire busy = (state == S_REFILL || state == S_TURN);
@@ -125,7 +125,7 @@ module tt_um_weight_cache (
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            valid_mem <= 8'b0;
+            valid_mem <= 4'b0;
             address_reg <= 9'd0;
             weight_index <= 5'd0;
             state <= S_IDLE;
@@ -141,7 +141,7 @@ module tt_um_weight_cache (
             error_reg <= 1'b0;
             done_reg <= 1'b0;
 
-            for (i = 0; i < 8; i = i + 1) begin
+            for (i = 0; i < 4; i = i + 1) begin
                 data_mem[i] <= 64'd0;
                 tag_mem[i] <= 6'd0;
                 fmt_mem[i] <= 2'b00;
@@ -229,7 +229,7 @@ module tt_um_weight_cache (
 
                             OP_CLEAR: begin
                                 if (start_cmd && !last_cmd) begin
-                                    valid_mem <= 8'b0;
+                                    valid_mem <= 4'b0;
                                     hit_reg <= 1'b0;
                                     miss_reg <= 1'b0;
                                     data_valid_reg <= 1'b0;
@@ -269,12 +269,12 @@ module tt_um_weight_cache (
                         if (refill_count == 3'd7 && last_cmd &&
                             !start_cmd) begin
 
-                            data_mem[refill_address[2:0]] <=
+                            data_mem[refill_address[1:0]] <=
                                 {uio_in, refill_buffer[63:8]};
-                            tag_mem[refill_address[2:0]] <=
-                                refill_address[8:3];
-                            fmt_mem[refill_address[2:0]] <= refill_mode;
-                            valid_mem[refill_address[2:0]] <= 1'b1;
+                            tag_mem[refill_address[1:0]] <=
+                                refill_address[7:2];
+                            fmt_mem[refill_address[1:0]] <= refill_mode;
+                            valid_mem[refill_address[1:0]] <= 1'b1;
 
                             state <= S_IDLE;
                             done_reg <= 1'b1;
