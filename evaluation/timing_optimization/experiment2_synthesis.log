@@ -1,0 +1,1023 @@
+
+-- Running command `read_verilog -sv src/project.v; hierarchy -top tt_um_weight_cache; proc; opt; memory; opt; techmap; opt; stat; check' --
+
+1. Executing Verilog-2005 frontend: src/project.v
+Parsing SystemVerilog input from `src/project.v' to AST representation.
+Generating RTLIL representation for module `\tt_um_weight_cache'.
+Warning: Replacing memory \fmt_mem with list of registers. See src/project.v:140
+Warning: Replacing memory \tag_mem with list of registers. See src/project.v:139
+Warning: Replacing memory \data_mem with list of registers. See src/project.v:138
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \tt_um_weight_cache
+
+2.2. Analyzing design hierarchy..
+Top module:  \tt_um_weight_cache
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 2 dead cases from process $src/project.v:119$proc$59 in module tt_um_weight_cache.
+Marked 25 switch rules as full_case in process $src/project.v:119$proc$59 in module tt_um_weight_cache.
+Removed 6 dead cases from process $src/project.v:94$proc$19 in module tt_um_weight_cache.
+Marked 8 switch rules as full_case in process $src/project.v:94$proc$19 in module tt_um_weight_cache.
+Removed a total of 8 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 29 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~32 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+     1/84: $8$lookahead\valid_mem$58[3:0]$173
+     2/84: $5$bitselwrite$pos$src/project.v:270$2[1:0]$166
+     3/84: $5$mem2reg_wr$\fmt_mem$src/project.v:269$12_ADDR[1:0]$171
+     4/84: $5$mem2reg_wr$\fmt_mem$src/project.v:269$12_DATA[1:0]$172
+     5/84: $5$mem2reg_wr$\tag_mem$src/project.v:267$11_ADDR[1:0]$169
+     6/84: $5$mem2reg_wr$\tag_mem$src/project.v:267$11_DATA[5:0]$170
+     7/84: $5$mem2reg_wr$\data_mem$src/project.v:265$10_ADDR[1:0]$167
+     8/84: $5$mem2reg_wr$\data_mem$src/project.v:265$10_DATA[31:0]$168
+     9/84: $7$lookahead\valid_mem$58[3:0]$161
+    10/84: $4$mem2reg_wr$\fmt_mem$src/project.v:269$12_DATA[1:0]$160
+    11/84: $4$mem2reg_wr$\fmt_mem$src/project.v:269$12_ADDR[1:0]$159
+    12/84: $4$mem2reg_wr$\tag_mem$src/project.v:267$11_DATA[5:0]$158
+    13/84: $4$mem2reg_wr$\tag_mem$src/project.v:267$11_ADDR[1:0]$157
+    14/84: $4$mem2reg_wr$\data_mem$src/project.v:265$10_DATA[31:0]$156
+    15/84: $4$mem2reg_wr$\data_mem$src/project.v:265$10_ADDR[1:0]$155
+    16/84: $4$bitselwrite$pos$src/project.v:270$2[1:0]$154
+    17/84: $6$lookahead\valid_mem$58[3:0]$143
+    18/84: $7$mem2reg_rd$\tag_mem$src/project.v:189$9_DATA[5:0]$123
+    19/84: $6$mem2reg_rd$\tag_mem$src/project.v:189$9_DATA[5:0]$122
+    20/84: $6$mem2reg_rd$\tag_mem$src/project.v:189$9_ADDR[1:0]$121
+    21/84: $0\address_reg[8:0] [8]
+    22/84: $0\address_reg[8:0] [7:0]
+    23/84: $5$mem2reg_rd$\tag_mem$src/project.v:189$9_DATA[5:0]$105
+    24/84: $5$mem2reg_rd$\tag_mem$src/project.v:189$9_ADDR[1:0]$104
+    25/84: $4$lookahead\valid_mem$58[3:0]$103
+    26/84: $4$mem2reg_rd$\tag_mem$src/project.v:189$9_DATA[5:0]$102
+    27/84: $4$mem2reg_rd$\tag_mem$src/project.v:189$9_ADDR[1:0]$101
+    28/84: $3$lookahead\valid_mem$58[3:0]$100
+    29/84: $3$mem2reg_rd$\tag_mem$src/project.v:189$9_DATA[5:0]$93
+    30/84: $3$mem2reg_rd$\tag_mem$src/project.v:189$9_ADDR[1:0]$92
+    31/84: $3$mem2reg_wr$\fmt_mem$src/project.v:269$12_DATA[1:0]$99
+    32/84: $3$mem2reg_wr$\fmt_mem$src/project.v:269$12_ADDR[1:0]$98
+    33/84: $3$mem2reg_wr$\tag_mem$src/project.v:267$11_DATA[5:0]$97
+    34/84: $3$mem2reg_wr$\tag_mem$src/project.v:267$11_ADDR[1:0]$96
+    35/84: $3$mem2reg_wr$\data_mem$src/project.v:265$10_DATA[31:0]$95
+    36/84: $3$mem2reg_wr$\data_mem$src/project.v:265$10_ADDR[1:0]$94
+    37/84: $3$bitselwrite$pos$src/project.v:270$2[1:0]$91
+    38/84: $2$lookahead\valid_mem$58[3:0]$90
+    39/84: $2$mem2reg_wr$\fmt_mem$src/project.v:269$12_DATA[1:0]$89
+    40/84: $2$mem2reg_wr$\fmt_mem$src/project.v:269$12_ADDR[1:0]$88
+    41/84: $2$mem2reg_wr$\tag_mem$src/project.v:267$11_DATA[5:0]$87
+    42/84: $2$mem2reg_wr$\tag_mem$src/project.v:267$11_ADDR[1:0]$86
+    43/84: $2$mem2reg_wr$\data_mem$src/project.v:265$10_DATA[31:0]$85
+    44/84: $2$mem2reg_wr$\data_mem$src/project.v:265$10_ADDR[1:0]$84
+    45/84: $2$mem2reg_rd$\tag_mem$src/project.v:189$9_DATA[5:0]$83
+    46/84: $2$mem2reg_rd$\tag_mem$src/project.v:189$9_ADDR[1:0]$82
+    47/84: $2$bitselwrite$pos$src/project.v:270$2[1:0]$81
+    48/84: $1$lookahead\valid_mem$58[3:0]$80
+    49/84: $1$mem2reg_wr$\fmt_mem$src/project.v:269$12_DATA[1:0]$79
+    50/84: $1$mem2reg_wr$\fmt_mem$src/project.v:269$12_ADDR[1:0]$78
+    51/84: $1$mem2reg_wr$\tag_mem$src/project.v:267$11_DATA[5:0]$77
+    52/84: $1$mem2reg_wr$\tag_mem$src/project.v:267$11_ADDR[1:0]$76
+    53/84: $1$mem2reg_wr$\data_mem$src/project.v:265$10_DATA[31:0]$75
+    54/84: $1$mem2reg_wr$\data_mem$src/project.v:265$10_ADDR[1:0]$74
+    55/84: $1$mem2reg_rd$\tag_mem$src/project.v:189$9_DATA[5:0]$73
+    56/84: $1$mem2reg_rd$\tag_mem$src/project.v:189$9_ADDR[1:0]$72
+    57/84: $1$bitselwrite$pos$src/project.v:270$2[1:0]$71
+    58/84: $1\i[31:0]
+    59/84: $0\fmt_mem[3][1:0]
+    60/84: $0\fmt_mem[2][1:0]
+    61/84: $0\fmt_mem[1][1:0]
+    62/84: $0\fmt_mem[0][1:0]
+    63/84: $0\tag_mem[3][5:0]
+    64/84: $0\tag_mem[2][5:0]
+    65/84: $0\tag_mem[1][5:0]
+    66/84: $0\tag_mem[0][5:0]
+    67/84: $0\data_mem[3][31:0]
+    68/84: $0\data_mem[2][31:0]
+    69/84: $0\data_mem[1][31:0]
+    70/84: $0\data_mem[0][31:0]
+    71/84: $0\output_reg[7:0]
+    72/84: $0\done_reg[0:0]
+    73/84: $0\error_reg[0:0]
+    74/84: $0\data_valid_reg[0:0]
+    75/84: $0\miss_reg[0:0]
+    76/84: $0\hit_reg[0:0]
+    77/84: $0\result_reg[7:0]
+    78/84: $0\refill_mode[1:0]
+    79/84: $0\refill_address[8:0]
+    80/84: $0\refill_buffer[31:0]
+    81/84: $0\refill_count[1:0]
+    82/84: $0\state[1:0]
+    83/84: $0\weight_index[4:0]
+    84/84: $5$lookahead\valid_mem$58[3:0]$106
+Creating decoders for process `\tt_um_weight_cache.$src/project.v:94$proc$19'.
+     1/18: $2$mem2reg_rd$\data_mem$src/project.v:114$8_DATA[31:0]$55
+     2/18: $2$mem2reg_rd$\data_mem$src/project.v:111$7_DATA[31:0]$50
+     3/18: $2$mem2reg_rd$\data_mem$src/project.v:112$6_DATA[31:0]$49
+     4/18: $2$mem2reg_rd$\data_mem$src/project.v:108$5_DATA[31:0]$44
+     5/18: $2$mem2reg_rd$\data_mem$src/project.v:109$4_DATA[31:0]$43
+     6/18: $1\selected_weight[7:0]
+     7/18: $1$mem2reg_rd$\data_mem$src/project.v:108$5_DATA[31:0]$36
+     8/18: $1$mem2reg_rd$\data_mem$src/project.v:108$5_ADDR[1:0]$35
+     9/18: $1$mem2reg_rd$\data_mem$src/project.v:109$4_DATA[31:0]$34
+    10/18: $1$mem2reg_rd$\data_mem$src/project.v:109$4_ADDR[1:0]$33
+    11/18: $1$mem2reg_rd$\data_mem$src/project.v:114$8_DATA[31:0]$42
+    12/18: $1$mem2reg_rd$\data_mem$src/project.v:114$8_ADDR[1:0]$41
+    13/18: $1$mem2reg_rd$\data_mem$src/project.v:111$7_DATA[31:0]$40
+    14/18: $1$mem2reg_rd$\data_mem$src/project.v:111$7_ADDR[1:0]$39
+    15/18: $1$mem2reg_rd$\data_mem$src/project.v:112$6_DATA[31:0]$38
+    16/18: $1$mem2reg_rd$\data_mem$src/project.v:112$6_ADDR[1:0]$37
+    17/18: $1\bit_offset[4:0]
+    18/18: $1$mem2reg_rd$\fmt_mem$src/project.v:97$3_DATA[1:0]$32
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\tt_um_weight_cache.\selected_weight' from process `\tt_um_weight_cache.$src/project.v:94$proc$19'.
+No latch inferred for signal `\tt_um_weight_cache.\lookup_index' from process `\tt_um_weight_cache.$src/project.v:94$proc$19'.
+No latch inferred for signal `\tt_um_weight_cache.\lookup_tag' from process `\tt_um_weight_cache.$src/project.v:94$proc$19'.
+No latch inferred for signal `\tt_um_weight_cache.\lookup_mode' from process `\tt_um_weight_cache.$src/project.v:94$proc$19'.
+No latch inferred for signal `\tt_um_weight_cache.\bit_offset' from process `\tt_um_weight_cache.$src/project.v:94$proc$19'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\tt_um_weight_cache.\i' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1408' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\valid_mem' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1413' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\address_reg' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1418' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\weight_index' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1423' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\state' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1428' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\refill_count' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1433' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\refill_buffer' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1438' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\refill_address' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1443' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\refill_mode' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1448' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\result_reg' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1453' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\hit_reg' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1458' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\miss_reg' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1463' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\data_valid_reg' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1468' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\error_reg' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1473' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\done_reg' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1478' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\output_reg' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1483' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.$bitselwrite$pos$src/project.v:270$2' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1488' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\data_mem[0]' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1493' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\data_mem[1]' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1498' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\data_mem[2]' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1503' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\data_mem[3]' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1508' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\tag_mem[0]' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1513' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\tag_mem[1]' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1518' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\tag_mem[2]' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1523' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\tag_mem[3]' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1528' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\fmt_mem[0]' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1533' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\fmt_mem[1]' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1538' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\fmt_mem[2]' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1543' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.\fmt_mem[3]' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1548' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.$mem2reg_rd$\tag_mem$src/project.v:189$9_ADDR' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1553' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.$mem2reg_rd$\tag_mem$src/project.v:189$9_DATA' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1558' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.$mem2reg_wr$\data_mem$src/project.v:265$10_ADDR' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1563' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.$mem2reg_wr$\data_mem$src/project.v:265$10_DATA' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1568' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.$mem2reg_wr$\tag_mem$src/project.v:267$11_ADDR' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1573' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.$mem2reg_wr$\tag_mem$src/project.v:267$11_DATA' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1578' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.$mem2reg_wr$\fmt_mem$src/project.v:269$12_ADDR' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1583' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.$mem2reg_wr$\fmt_mem$src/project.v:269$12_DATA' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1588' with positive edge clock and positive level reset.
+Creating register for signal `\tt_um_weight_cache.$lookahead\valid_mem$58' using process `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+  created $adff cell `$procdff$1593' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 24 empty switches in `\tt_um_weight_cache.$src/project.v:119$proc$59'.
+Removing empty process `tt_um_weight_cache.$src/project.v:119$proc$59'.
+Found and cleaned up 8 empty switches in `\tt_um_weight_cache.$src/project.v:94$proc$19'.
+Removing empty process `tt_um_weight_cache.$src/project.v:94$proc$19'.
+Cleaned up 32 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_weight_cache.
+<suppressed ~134 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_weight_cache.
+<suppressed ~3 debug messages>
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_weight_cache'.
+Computing hashes of 686 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Computing hashes of 444 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Computing hashes of 438 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+<suppressed ~744 debug messages>
+Removed a total of 248 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_weight_cache..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$1360.
+    dead port 2/2 on $mux $procmux$1360.
+    dead port 1/2 on $mux $procmux$1355.
+    dead port 2/2 on $mux $procmux$1355.
+    dead port 1/2 on $mux $procmux$679.
+    dead port 2/2 on $mux $procmux$679.
+    dead port 1/2 on $mux $procmux$676.
+    dead port 2/2 on $mux $procmux$676.
+    dead port 1/2 on $mux $procmux$673.
+    dead port 2/2 on $mux $procmux$673.
+    dead port 1/2 on $mux $procmux$670.
+    dead port 2/2 on $mux $procmux$670.
+    dead port 1/2 on $mux $procmux$667.
+    dead port 2/2 on $mux $procmux$667.
+    dead port 1/2 on $mux $procmux$664.
+    dead port 2/2 on $mux $procmux$664.
+    dead port 1/2 on $mux $procmux$661.
+    dead port 2/2 on $mux $procmux$661.
+    dead port 1/2 on $mux $procmux$658.
+    dead port 2/2 on $mux $procmux$658.
+    dead port 1/2 on $mux $procmux$655.
+    dead port 2/2 on $mux $procmux$655.
+    dead port 1/2 on $mux $procmux$649.
+    dead port 2/2 on $mux $procmux$649.
+    dead port 1/5 on $pmux $procmux$644.
+    dead port 2/5 on $pmux $procmux$644.
+    dead port 3/5 on $pmux $procmux$644.
+    dead port 4/5 on $pmux $procmux$644.
+    dead port 5/5 on $pmux $procmux$644.
+    dead port 1/2 on $mux $procmux$641.
+    dead port 2/2 on $mux $procmux$641.
+    dead port 2/2 on $mux $procmux$1299.
+    dead port 2/2 on $mux $procmux$1297.
+    dead port 1/5 on $pmux $procmux$636.
+    dead port 2/5 on $pmux $procmux$636.
+    dead port 3/5 on $pmux $procmux$636.
+    dead port 4/5 on $pmux $procmux$636.
+    dead port 5/5 on $pmux $procmux$636.
+    dead port 1/2 on $mux $procmux$633.
+    dead port 2/2 on $mux $procmux$633.
+    dead port 2/2 on $mux $procmux$1295.
+    dead port 1/5 on $pmux $procmux$628.
+    dead port 2/5 on $pmux $procmux$628.
+    dead port 3/5 on $pmux $procmux$628.
+    dead port 4/5 on $pmux $procmux$628.
+    dead port 5/5 on $pmux $procmux$628.
+    dead port 1/2 on $mux $procmux$625.
+    dead port 2/2 on $mux $procmux$625.
+    dead port 1/5 on $pmux $procmux$620.
+    dead port 2/5 on $pmux $procmux$620.
+    dead port 3/5 on $pmux $procmux$620.
+    dead port 4/5 on $pmux $procmux$620.
+    dead port 5/5 on $pmux $procmux$620.
+    dead port 1/2 on $mux $procmux$617.
+    dead port 2/2 on $mux $procmux$617.
+    dead port 1/5 on $pmux $procmux$612.
+    dead port 2/5 on $pmux $procmux$612.
+    dead port 3/5 on $pmux $procmux$612.
+    dead port 4/5 on $pmux $procmux$612.
+    dead port 5/5 on $pmux $procmux$612.
+    dead port 1/2 on $mux $procmux$609.
+    dead port 2/2 on $mux $procmux$609.
+    dead port 1/5 on $pmux $procmux$604.
+    dead port 2/5 on $pmux $procmux$604.
+    dead port 3/5 on $pmux $procmux$604.
+    dead port 4/5 on $pmux $procmux$604.
+    dead port 5/5 on $pmux $procmux$604.
+    dead port 1/2 on $mux $procmux$601.
+    dead port 2/2 on $mux $procmux$601.
+    dead port 1/5 on $pmux $procmux$596.
+    dead port 2/5 on $pmux $procmux$596.
+    dead port 3/5 on $pmux $procmux$596.
+    dead port 4/5 on $pmux $procmux$596.
+    dead port 5/5 on $pmux $procmux$596.
+    dead port 1/2 on $mux $procmux$593.
+    dead port 2/2 on $mux $procmux$593.
+    dead port 1/5 on $pmux $procmux$588.
+    dead port 2/5 on $pmux $procmux$588.
+    dead port 3/5 on $pmux $procmux$588.
+    dead port 4/5 on $pmux $procmux$588.
+    dead port 5/5 on $pmux $procmux$588.
+    dead port 1/2 on $mux $procmux$585.
+    dead port 2/2 on $mux $procmux$585.
+    dead port 1/5 on $pmux $procmux$580.
+    dead port 2/5 on $pmux $procmux$580.
+    dead port 3/5 on $pmux $procmux$580.
+    dead port 4/5 on $pmux $procmux$580.
+    dead port 5/5 on $pmux $procmux$580.
+    dead port 2/2 on $mux $procmux$577.
+    dead port 1/2 on $mux $procmux$569.
+    dead port 2/2 on $mux $procmux$569.
+    dead port 1/2 on $mux $procmux$567.
+    dead port 2/2 on $mux $procmux$567.
+    dead port 1/2 on $mux $procmux$565.
+    dead port 2/2 on $mux $procmux$565.
+    dead port 1/2 on $mux $procmux$558.
+    dead port 2/2 on $mux $procmux$558.
+    dead port 1/2 on $mux $procmux$556.
+    dead port 2/2 on $mux $procmux$556.
+    dead port 1/2 on $mux $procmux$554.
+    dead port 2/2 on $mux $procmux$554.
+    dead port 2/2 on $mux $procmux$547.
+    dead port 2/2 on $mux $procmux$545.
+    dead port 1/2 on $mux $procmux$536.
+    dead port 2/2 on $mux $procmux$536.
+    dead port 1/2 on $mux $procmux$534.
+    dead port 2/2 on $mux $procmux$534.
+    dead port 1/2 on $mux $procmux$532.
+    dead port 2/2 on $mux $procmux$532.
+    dead port 1/2 on $mux $procmux$530.
+    dead port 2/2 on $mux $procmux$530.
+    dead port 1/2 on $mux $procmux$519.
+    dead port 2/2 on $mux $procmux$519.
+    dead port 1/2 on $mux $procmux$517.
+    dead port 2/2 on $mux $procmux$517.
+    dead port 1/2 on $mux $procmux$1392.
+    dead port 2/2 on $mux $procmux$1392.
+    dead port 1/2 on $mux $procmux$515.
+    dead port 2/2 on $mux $procmux$515.
+    dead port 1/2 on $mux $procmux$513.
+    dead port 2/2 on $mux $procmux$513.
+    dead port 1/2 on $mux $procmux$452.
+    dead port 2/2 on $mux $procmux$452.
+    dead port 1/2 on $mux $procmux$450.
+    dead port 2/2 on $mux $procmux$450.
+    dead port 1/2 on $mux $procmux$448.
+    dead port 2/2 on $mux $procmux$448.
+    dead port 1/2 on $mux $procmux$446.
+    dead port 2/2 on $mux $procmux$446.
+    dead port 1/2 on $mux $procmux$444.
+    dead port 2/2 on $mux $procmux$444.
+    dead port 1/2 on $mux $procmux$432.
+    dead port 2/2 on $mux $procmux$432.
+    dead port 1/2 on $mux $procmux$430.
+    dead port 2/2 on $mux $procmux$430.
+    dead port 1/2 on $mux $procmux$1388.
+    dead port 2/2 on $mux $procmux$1388.
+    dead port 1/2 on $mux $procmux$428.
+    dead port 2/2 on $mux $procmux$428.
+    dead port 1/2 on $mux $procmux$426.
+    dead port 2/2 on $mux $procmux$426.
+    dead port 1/2 on $mux $procmux$424.
+    dead port 2/2 on $mux $procmux$424.
+    dead port 2/2 on $mux $procmux$387.
+    dead port 2/2 on $mux $procmux$385.
+    dead port 2/2 on $mux $procmux$383.
+    dead port 2/2 on $mux $procmux$381.
+    dead port 1/2 on $mux $procmux$1384.
+    dead port 2/2 on $mux $procmux$1384.
+    dead port 1/2 on $mux $procmux$369.
+    dead port 2/2 on $mux $procmux$369.
+    dead port 1/2 on $mux $procmux$367.
+    dead port 2/2 on $mux $procmux$367.
+    dead port 1/2 on $mux $procmux$365.
+    dead port 2/2 on $mux $procmux$365.
+    dead port 1/2 on $mux $procmux$359.
+    dead port 2/2 on $mux $procmux$359.
+    dead port 1/2 on $mux $procmux$357.
+    dead port 2/2 on $mux $procmux$357.
+    dead port 1/2 on $mux $procmux$355.
+    dead port 2/2 on $mux $procmux$355.
+    dead port 1/2 on $mux $procmux$349.
+    dead port 2/2 on $mux $procmux$349.
+    dead port 1/2 on $mux $procmux$347.
+    dead port 2/2 on $mux $procmux$347.
+    dead port 1/2 on $mux $procmux$345.
+    dead port 2/2 on $mux $procmux$345.
+    dead port 1/2 on $mux $procmux$339.
+    dead port 2/2 on $mux $procmux$339.
+    dead port 1/2 on $mux $procmux$337.
+    dead port 2/2 on $mux $procmux$337.
+    dead port 1/2 on $mux $procmux$335.
+    dead port 2/2 on $mux $procmux$335.
+    dead port 1/2 on $mux $procmux$329.
+    dead port 2/2 on $mux $procmux$329.
+    dead port 1/2 on $mux $procmux$327.
+    dead port 2/2 on $mux $procmux$327.
+    dead port 1/2 on $mux $procmux$325.
+    dead port 2/2 on $mux $procmux$325.
+    dead port 1/2 on $mux $procmux$319.
+    dead port 2/2 on $mux $procmux$319.
+    dead port 1/2 on $mux $procmux$317.
+    dead port 2/2 on $mux $procmux$317.
+    dead port 1/2 on $mux $procmux$315.
+    dead port 2/2 on $mux $procmux$315.
+    dead port 1/2 on $mux $procmux$309.
+    dead port 2/2 on $mux $procmux$309.
+    dead port 1/2 on $mux $procmux$307.
+    dead port 2/2 on $mux $procmux$307.
+    dead port 1/2 on $mux $procmux$1380.
+    dead port 2/2 on $mux $procmux$1380.
+    dead port 1/2 on $mux $procmux$305.
+    dead port 2/2 on $mux $procmux$305.
+    dead port 2/2 on $mux $procmux$299.
+    dead port 2/2 on $mux $procmux$297.
+    dead port 1/2 on $mux $procmux$289.
+    dead port 2/2 on $mux $procmux$289.
+    dead port 1/2 on $mux $procmux$287.
+    dead port 2/2 on $mux $procmux$287.
+    dead port 1/2 on $mux $procmux$285.
+    dead port 2/2 on $mux $procmux$285.
+    dead port 1/2 on $mux $procmux$283.
+    dead port 2/2 on $mux $procmux$283.
+    dead port 1/2 on $mux $procmux$276.
+    dead port 2/2 on $mux $procmux$276.
+    dead port 1/2 on $mux $procmux$274.
+    dead port 2/2 on $mux $procmux$274.
+    dead port 1/2 on $mux $procmux$272.
+    dead port 2/2 on $mux $procmux$272.
+    dead port 1/2 on $mux $procmux$270.
+    dead port 2/2 on $mux $procmux$270.
+    dead port 1/2 on $mux $procmux$263.
+    dead port 2/2 on $mux $procmux$263.
+    dead port 1/2 on $mux $procmux$261.
+    dead port 2/2 on $mux $procmux$261.
+    dead port 1/2 on $mux $procmux$259.
+    dead port 2/2 on $mux $procmux$259.
+    dead port 1/2 on $mux $procmux$257.
+    dead port 2/2 on $mux $procmux$257.
+    dead port 1/2 on $mux $procmux$250.
+    dead port 2/2 on $mux $procmux$250.
+    dead port 1/2 on $mux $procmux$248.
+    dead port 2/2 on $mux $procmux$248.
+    dead port 1/2 on $mux $procmux$246.
+    dead port 2/2 on $mux $procmux$246.
+    dead port 1/2 on $mux $procmux$244.
+    dead port 2/2 on $mux $procmux$244.
+    dead port 1/2 on $mux $procmux$237.
+    dead port 2/2 on $mux $procmux$237.
+    dead port 1/2 on $mux $procmux$235.
+    dead port 2/2 on $mux $procmux$235.
+    dead port 1/2 on $mux $procmux$233.
+    dead port 2/2 on $mux $procmux$233.
+    dead port 1/2 on $mux $procmux$231.
+    dead port 2/2 on $mux $procmux$231.
+    dead port 1/2 on $mux $procmux$224.
+    dead port 2/2 on $mux $procmux$224.
+    dead port 1/2 on $mux $procmux$222.
+    dead port 2/2 on $mux $procmux$222.
+    dead port 1/2 on $mux $procmux$1376.
+    dead port 2/2 on $mux $procmux$1376.
+    dead port 1/2 on $mux $procmux$220.
+    dead port 2/2 on $mux $procmux$220.
+    dead port 1/2 on $mux $procmux$218.
+    dead port 2/2 on $mux $procmux$218.
+    dead port 1/2 on $mux $procmux$211.
+    dead port 2/2 on $mux $procmux$211.
+    dead port 1/2 on $mux $procmux$209.
+    dead port 2/2 on $mux $procmux$209.
+    dead port 1/2 on $mux $procmux$207.
+    dead port 2/2 on $mux $procmux$207.
+    dead port 1/2 on $mux $procmux$205.
+    dead port 2/2 on $mux $procmux$205.
+    dead port 2/2 on $mux $procmux$198.
+    dead port 2/2 on $mux $procmux$196.
+    dead port 2/2 on $mux $procmux$194.
+    dead port 1/2 on $mux $procmux$1365.
+    dead port 2/2 on $mux $procmux$1365.
+    dead port 1/2 on $mux $procmux$1373.
+    dead port 2/2 on $mux $procmux$1373.
+    dead port 1/2 on $mux $procmux$1370.
+    dead port 2/2 on $mux $procmux$1370.
+Removed 262 multiplexer ports.
+<suppressed ~264 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_weight_cache.
+    New ctrl vector for $pmux cell $procmux$572: { $auto$opt_reduce.cc:137:opt_pmux$1595 $procmux$1234_CMP $procmux$1298_CMP }
+  Optimizing cells in module \tt_um_weight_cache.
+Performed a total of 1 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_weight_cache'.
+Computing hashes of 314 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Computing hashes of 307 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Computing hashes of 305 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+<suppressed ~27 debug messages>
+Removed a total of 9 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$1448 ($adff) from module tt_um_weight_cache (D = \ui_in [4:3], Q = \refill_mode).
+Adding EN signal on $procdff$1528 ($adff) from module tt_um_weight_cache (D = \refill_address [7:2], Q = \tag_mem[3]).
+Adding EN signal on $procdff$1508 ($adff) from module tt_um_weight_cache (D = { \uio_in \refill_buffer [31:8] }, Q = \data_mem[3]).
+Adding EN signal on $procdff$1523 ($adff) from module tt_um_weight_cache (D = \refill_address [7:2], Q = \tag_mem[2]).
+Adding EN signal on $procdff$1463 ($adff) from module tt_um_weight_cache (D = $procmux$1047_Y, Q = \miss_reg).
+Adding EN signal on $procdff$1413 ($adff) from module tt_um_weight_cache (D = $3$lookahead\valid_mem$58[3:0]$100, Q = \valid_mem).
+Adding EN signal on $procdff$1543 ($adff) from module tt_um_weight_cache (D = \refill_mode, Q = \fmt_mem[2]).
+Adding EN signal on $procdff$1498 ($adff) from module tt_um_weight_cache (D = { \uio_in \refill_buffer [31:8] }, Q = \data_mem[1]).
+Adding EN signal on $procdff$1418 ($adff) from module tt_um_weight_cache (D = \uio_in [0], Q = \address_reg [8]).
+Adding EN signal on $procdff$1418 ($adff) from module tt_um_weight_cache (D = \uio_in, Q = \address_reg [7:0]).
+Adding EN signal on $procdff$1468 ($adff) from module tt_um_weight_cache (D = $procmux$1015_Y, Q = \data_valid_reg).
+Adding EN signal on $procdff$1453 ($adff) from module tt_um_weight_cache (D = $procmux$1106_Y, Q = \result_reg).
+Adding EN signal on $procdff$1518 ($adff) from module tt_um_weight_cache (D = \refill_address [7:2], Q = \tag_mem[1]).
+Adding EN signal on $procdff$1423 ($adff) from module tt_um_weight_cache (D = \uio_in [4:0], Q = \weight_index).
+Adding EN signal on $procdff$1538 ($adff) from module tt_um_weight_cache (D = \refill_mode, Q = \fmt_mem[1]).
+Adding EN signal on $procdff$1513 ($adff) from module tt_um_weight_cache (D = \refill_address [7:2], Q = \tag_mem[0]).
+Adding EN signal on $procdff$1533 ($adff) from module tt_um_weight_cache (D = \refill_mode, Q = \fmt_mem[0]).
+Adding EN signal on $procdff$1428 ($adff) from module tt_um_weight_cache (D = $procmux$1222_Y, Q = \state).
+Adding EN signal on $procdff$1473 ($adff) from module tt_um_weight_cache (D = $procmux$949_Y, Q = \error_reg).
+Adding EN signal on $procdff$1458 ($adff) from module tt_um_weight_cache (D = $procmux$1075_Y, Q = \hit_reg).
+Handling D = Q on $procdff$1408 ($adff) from module tt_um_weight_cache (removing D path).
+Adding EN signal on $procdff$1548 ($adff) from module tt_um_weight_cache (D = \refill_mode, Q = \fmt_mem[3]).
+Adding EN signal on $procdff$1433 ($adff) from module tt_um_weight_cache (D = $procmux$1203_Y, Q = \refill_count).
+Adding EN signal on $procdff$1503 ($adff) from module tt_um_weight_cache (D = { \uio_in \refill_buffer [31:8] }, Q = \data_mem[2]).
+Adding EN signal on $procdff$1478 ($adff) from module tt_um_weight_cache (D = $procmux$909_Y, Q = \done_reg).
+Adding EN signal on $procdff$1438 ($adff) from module tt_um_weight_cache (D = $procmux$1173_Y, Q = \refill_buffer).
+Adding EN signal on $procdff$1443 ($adff) from module tt_um_weight_cache (D = \address_reg, Q = \refill_address).
+Adding EN signal on $procdff$1483 ($adff) from module tt_um_weight_cache (D = $procmux$888_Y, Q = \output_reg).
+Adding EN signal on $procdff$1493 ($adff) from module tt_um_weight_cache (D = { \uio_in \refill_buffer [31:8] }, Q = \data_mem[0]).
+Setting constant 0-bit at position 0 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 1 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 1-bit at position 2 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 3 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 4 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 5 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 6 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 7 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 8 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 9 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 10 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 11 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 12 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 13 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 14 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 15 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 16 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 17 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 18 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 19 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 20 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 21 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 22 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 23 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 24 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 25 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 26 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 27 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 28 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 29 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 30 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 31 on $procdff$1408 ($dlatch) from module tt_um_weight_cache.
+Setting constant 0-bit at position 0 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 1 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 2 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 3 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 4 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 5 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 6 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 7 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 8 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 9 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 10 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 11 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 12 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 13 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 14 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 15 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 16 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 17 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 18 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 19 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 20 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 21 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 22 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 23 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 24 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 25 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 26 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 27 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 28 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 29 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 30 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 31 on $procdff$1568 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 0 on $procdff$1553 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 1 on $procdff$1553 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 0 on $procdff$1593 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 1 on $procdff$1593 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 2 on $procdff$1593 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 3 on $procdff$1593 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 0 on $procdff$1558 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 1 on $procdff$1558 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 2 on $procdff$1558 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 3 on $procdff$1558 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 4 on $procdff$1558 ($adff) from module tt_um_weight_cache.
+Setting constant 0-bit at position 5 on $procdff$1558 ($adff) from module tt_um_weight_cache.
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_weight_cache..
+Removed 115 unused cells and 906 unused wires.
+<suppressed ~119 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_weight_cache.
+<suppressed ~8 debug messages>
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_weight_cache..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~121 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_weight_cache.
+    New ctrl vector for $pmux cell $procmux$1240: { $auto$opt_reduce.cc:137:opt_pmux$1782 $procmux$1030_CMP }
+    New ctrl vector for $pmux cell $procmux$956: { $auto$opt_reduce.cc:137:opt_pmux$1784 $procmux$1016_CMP $procmux$1026_CMP $procmux$1030_CMP $procmux$1279_CMP $procmux$999_CMP }
+  Optimizing cells in module \tt_um_weight_cache.
+Performed a total of 2 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_weight_cache'.
+Computing hashes of 263 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Computing hashes of 235 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Computing hashes of 234 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+<suppressed ~87 debug messages>
+Removed a total of 29 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:337:slice$1619 ($adffe) from module tt_um_weight_cache (D = $3$lookahead\valid_mem$58[3:0]$100, Q = \valid_mem).
+Adding EN signal on $auto$ff.cc:337:slice$1671 ($adffe) from module tt_um_weight_cache (D = $procmux$1222_Y, Q = \state).
+Adding EN signal on $auto$ff.cc:337:slice$1684 ($adffe) from module tt_um_weight_cache (D = $procmux$949_Y, Q = \error_reg).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_weight_cache..
+Removed 0 unused cells and 29 unused wires.
+<suppressed ~1 debug messages>
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_weight_cache.
+<suppressed ~1 debug messages>
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_weight_cache..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~119 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_weight_cache.
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$1804: { $auto$simple.cc:213:make_patterns_logic$1801 $auto$simple.cc:213:make_patterns_logic$1680 $auto$simple.cc:213:make_patterns_logic$1678 $auto$simple.cc:213:make_patterns_logic$1676 $auto$simple.cc:213:make_patterns_logic$1674 $auto$simple.cc:213:make_patterns_logic$1672 \ena }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$1809: { $auto$simple.cc:213:make_patterns_logic$1806 $auto$simple.cc:213:make_patterns_logic$1707 $auto$simple.cc:213:make_patterns_logic$1705 $auto$simple.cc:213:make_patterns_logic$1703 $auto$simple.cc:213:make_patterns_logic$1701 $auto$simple.cc:213:make_patterns_logic$1699 $auto$simple.cc:213:make_patterns_logic$1697 $auto$simple.cc:213:make_patterns_logic$1695 $auto$simple.cc:213:make_patterns_logic$1693 $auto$simple.cc:213:make_patterns_logic$1691 $auto$simple.cc:213:make_patterns_logic$1689 $auto$simple.cc:213:make_patterns_logic$1687 $auto$simple.cc:213:make_patterns_logic$1672 \ena }
+    New ctrl vector for $pmux cell $procmux$572: { \ready $procmux$1174_CMP }
+  Optimizing cells in module \tt_um_weight_cache.
+Performed a total of 3 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_weight_cache'.
+Computing hashes of 245 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Computing hashes of 243 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_weight_cache..
+Removed 2 unused cells and 4 unused wires.
+<suppressed ~3 debug messages>
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_weight_cache.
+
+4.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_weight_cache..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~119 debug messages>
+
+4.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_weight_cache.
+Performed a total of 0 changes.
+
+4.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_weight_cache'.
+Computing hashes of 241 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Removed a total of 0 cells.
+
+4.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_weight_cache..
+
+4.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_weight_cache.
+
+4.30. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing MEMORY pass.
+
+5.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+5.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+5.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_weight_cache..
+
+5.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_weight_cache..
+
+5.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_weight_cache.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_weight_cache'.
+Computing hashes of 241 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Removed a total of 0 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_weight_cache..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~119 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_weight_cache.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_weight_cache'.
+Computing hashes of 241 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_weight_cache..
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_weight_cache.
+
+6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+7. Executing TECHMAP pass (map to technology primitives).
+
+7.1. Executing Verilog-2005 frontend: /opt/homebrew/Cellar/yosys/0.71/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/homebrew/Cellar/yosys/0.71/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+7.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$constmap:cbf5d47c201be623e7b318802ddf227e2c57e9dd$paramod$3de3d27717ff150d64aa663305142578470bf96d\_90_shift_shiftx for cells of type $shiftx.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=32:B_WIDTH=32:A_WIDTH=5:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=32:B_WIDTH=32:A_WIDTH=5:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=32:B_WIDTH=32:A_WIDTH=5:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$constmap:4662cd6cbf48062223a7f914464faaf680c1b26a$paramod$91635ec743055fba51fafa061dfe48d7768a01e2\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:c44a7533323b9af5efe3d59e926aad672d7aa88a$paramod$18771f87a831d29dd4cca2c278cc106cdde512c8\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:a381cac4fc8bc8c82a6af84d2b9c7ac7f63d014a$paramod$d7c34b76632e2fd594143a199727c871ccfb3196\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$constmap:4700dd0864a20052c5af7bc43dd5a99bf9b14945$paramod$7fe1424d9d826b3a6286885bc851fafa5143be2b\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $eq.
+Running "alumacc" on wrapper $extern:wrap:$lt:Y_WIDTH=1:B_WIDTH=32:A_WIDTH=5:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$lt:Y_WIDTH=1:B_WIDTH=32:A_WIDTH=5:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$lt:Y_WIDTH=1:B_WIDTH=32:A_WIDTH=5:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $and.
+Running "alumacc" on wrapper $extern:wrap:$neg:Y_WIDTH=3:A_WIDTH=3:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:Y_WIDTH=3:A_WIDTH=3:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:Y_WIDTH=3:A_WIDTH=3:A_SIGNED=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$constmap:d6fff7a1d5912e7277ff55b9a478b5115760128b$paramod$64b19f47ed5f126636dbd98d727ec46a7ec08d71\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $or.
+Running "alumacc" on wrapper $extern:wrap:$lt:Y_WIDTH=1:B_WIDTH=2:A_WIDTH=2:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$lt:Y_WIDTH=1:B_WIDTH=2:A_WIDTH=2:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$lt:Y_WIDTH=1:B_WIDTH=2:A_WIDTH=2:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:Y_WIDTH=2:B_WIDTH=1:A_WIDTH=2:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:Y_WIDTH=2:B_WIDTH=1:A_WIDTH=2:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:Y_WIDTH=2:B_WIDTH=1:A_WIDTH=2:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$b0777dc865134c8525a4aa84de8cfa938974cad1\_90_alu for cells of type $alu.
+Using template $paramod$7af24cf7f572852703f08ef7a936c59efa2c57af\_90_alu for cells of type $alu.
+Using template $paramod$7e708ae28ab761f11d0fb59d3ffc72f6a4baf5d9\_90_alu for cells of type $alu.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~3551 debug messages>
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_weight_cache.
+<suppressed ~4639 debug messages>
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_weight_cache'.
+Computing hashes of 2490 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Computing hashes of 2240 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Computing hashes of 2159 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Computing hashes of 2095 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Computing hashes of 2036 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Computing hashes of 2035 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+<suppressed ~1365 debug messages>
+Removed a total of 455 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_weight_cache..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_weight_cache.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_weight_cache'.
+Computing hashes of 2035 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_weight_cache..
+Removed 422 unused cells and 1459 unused wires.
+<suppressed ~423 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_weight_cache.
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tt_um_weight_cache..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tt_um_weight_cache.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tt_um_weight_cache'.
+Computing hashes of 1613 cells of `\tt_um_weight_cache'.
+Finding duplicate cells in `\tt_um_weight_cache'.
+Removed a total of 0 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tt_um_weight_cache..
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tt_um_weight_cache.
+
+8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Printing statistics.
+
+=== tt_um_weight_cache ===
+
+        +----------Local Count, excluding submodules.
+        |
+      812 wires
+     3941 wire bits
+       52 public wires
+      364 public wire bits
+        8 ports
+       43 port bits
+     1613 cells
+      365   $_AND_
+      236   $_DFFE_PN0P_
+      613   $_MUX_
+       68   $_NOT_
+      318   $_OR_
+       13   $_XOR_
+
+10. Executing CHECK pass (checking for obvious problems).
+Checking module tt_um_weight_cache...
+Found and reported 0 problems.

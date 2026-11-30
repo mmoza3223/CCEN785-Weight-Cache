@@ -40,6 +40,7 @@ module tt_um_weight_cache (
     reg [5:0] tag_mem [0:3];
     reg [1:0] fmt_mem [0:3];
     reg [3:0] valid_mem;
+    reg [3:0] line_select;
 
     reg [8:0] address_reg;
     reg [4:0] weight_index;
@@ -70,6 +71,26 @@ module tt_um_weight_cache (
     wire [1:0] address_index = address_reg[1:0];
     wire [5:0] address_tag = address_reg[7:2];
 
+    wire [31:0] selected_line =
+        ({32{line_select[0]}} & data_mem[0]) |
+        ({32{line_select[1]}} & data_mem[1]) |
+        ({32{line_select[2]}} & data_mem[2]) |
+        ({32{line_select[3]}} & data_mem[3]);
+
+    wire [5:0] selected_tag =
+        ({6{line_select[0]}} & tag_mem[0]) |
+        ({6{line_select[1]}} & tag_mem[1]) |
+        ({6{line_select[2]}} & tag_mem[2]) |
+        ({6{line_select[3]}} & tag_mem[3]);
+
+    wire [1:0] selected_format =
+        ({2{line_select[0]}} & fmt_mem[0]) |
+        ({2{line_select[1]}} & fmt_mem[1]) |
+        ({2{line_select[2]}} & fmt_mem[2]) |
+        ({2{line_select[3]}} & fmt_mem[3]);
+
+    wire selected_valid = |(valid_mem & line_select);
+
     wire ready = (state == S_IDLE);
     wire busy = (state == S_REFILL || state == S_TURN);
     wire output_active = (state == S_OUTPUT);
@@ -94,7 +115,7 @@ module tt_um_weight_cache (
     always @(*) begin
         lookup_index = address_index;
         lookup_tag = address_tag;
-        lookup_mode = fmt_mem[lookup_index];
+        lookup_mode = selected_format;
 
         case (lookup_mode)
             2'b00: bit_offset = {weight_index[3:0], 1'b0};
@@ -103,7 +124,7 @@ module tt_um_weight_cache (
             default: bit_offset = 5'd0;
         endcase
 
-        shifted_line = data_mem[lookup_index] >> bit_offset;
+        shifted_line = selected_line >> bit_offset;
         extracted_bits = shifted_line[7:0];
 
         case (lookup_mode)
@@ -119,6 +140,7 @@ module tt_um_weight_cache (
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             valid_mem <= 4'b0;
+            line_select <= 4'b0001;
             address_reg <= 9'd0;
             weight_index <= 5'd0;
             state <= S_IDLE;
@@ -153,6 +175,7 @@ module tt_um_weight_cache (
                             OP_CONFIG: begin
                                 if (start_cmd && !last_cmd) begin
                                     address_reg[7:0] <= uio_in;
+                    line_select <= (4'b0001 << uio_in[1:0]);
                                 end else if (last_cmd && !start_cmd) begin
                                     if (uio_in[7:1] == 0)
                                         address_reg[8] <= uio_in[0];
@@ -185,8 +208,8 @@ module tt_um_weight_cache (
                             OP_EXEC: begin
                                 if (start_cmd || last_cmd) begin
                                     error_reg <= 1'b1;
-                                end else if (valid_mem[address_index] &&
-                                    tag_mem[address_index] == address_tag) begin
+                                end else if (selected_valid &&
+                                    selected_tag == address_tag) begin
 
                                     if ((lookup_mode == 2'b00 && weight_index < 16) ||
                                         (lookup_mode == 2'b01 &&

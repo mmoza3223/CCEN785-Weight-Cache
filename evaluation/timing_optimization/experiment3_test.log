@@ -1,0 +1,34 @@
+rm -f results.xml
+mkdir -p sim_build/rtl
+/opt/homebrew/bin/iverilog -o sim_build/rtl/sim.vvp -s tb -g2012 -I/Users/mozany/Documents/CCEN785_Project5/ttgf-verilog-template/test/../src -f sim_build/rtl/cmds.f  /Users/mozany/Documents/CCEN785_Project5/ttgf-verilog-template/test/../src/project.v /Users/mozany/Documents/CCEN785_Project5/ttgf-verilog-template/test/tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+		 /opt/homebrew/bin/vvp -m /Applications/anaconda3/lib/python3.13/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/rtl/sim.vvp -fst
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/Applications/anaconda3/lib/libpython3.13.dylib'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Applications/anaconda3/lib/python3.13/site-packages/cocotb/simulator.cpython-313-darwin.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.13.14 interpreter at /Applications/anaconda3/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796081497
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Applications/anaconda3/lib/python3.13/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test.test_weight_cache (1/1)
+135000.00ns INFO     cocotb.tb                          PASS: Reset and cache miss
+300001.00ns INFO     cocotb.tb                          PASS: INT8 refill and hit
+410001.00ns INFO     cocotb.tb                          PASS: INT8 indexing
+1120001.00ns INFO     cocotb.tb                          PASS: INT4 indices 4-7
+1120001.00ns INFO     cocotb.tb                          PASS: INT4 unpacking
+1390001.00ns INFO     cocotb.tb                          PASS: INT2 unpacking
+1465000.00ns INFO     cocotb.tb                          PASS: Tag conflict
+1545000.00ns INFO     cocotb.tb                          PASS: Invalid weight index
+1645000.00ns INFO     cocotb.tb                          PASS: Cache clear
+1645000.00ns INFO     cocotb.tb                          ALL WEIGHT CACHE FUNCTIONAL TESTS PASSED
+1645000.00ns INFO     cocotb.regression                  test.test_weight_cache passed
+1645000.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test.test_weight_cache         PASS     1645000.00           0.01   295570921.68  **
+                                                        **************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0            1645000.00           0.01   264699978.13  **
+                                                        **************************************************************************************
+FST info: dumpfile tb.fst opened for output.
