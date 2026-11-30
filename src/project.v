@@ -88,38 +88,31 @@ module tt_um_weight_cache (
         ready
     };
 
+    reg [5:0] bit_offset;
+    reg [7:0] extracted_bits;
+
     always @(*) begin
         lookup_index = address_index;
         lookup_tag = address_tag;
         lookup_mode = fmt_mem[lookup_index];
 
-        shifted_line = data_mem[lookup_index];
-        selected_weight = 8'd0;
+        case (lookup_mode)
+            2'b00: bit_offset = {weight_index, 1'b0};
+            2'b01: bit_offset = {weight_index[3:0], 2'b00};
+            2'b10: bit_offset = {weight_index[2:0], 3'b000};
+            default: bit_offset = 6'd0;
+        endcase
+
+        shifted_line = data_mem[lookup_index] >> bit_offset;
+        extracted_bits = shifted_line[7:0];
 
         case (lookup_mode)
-            2'b00: begin
-                shifted_line =
-                    data_mem[lookup_index] >> (weight_index * 2);
-                selected_weight =
-                    {{6{shifted_line[1]}}, shifted_line[1:0]};
-            end
-
-            2'b01: begin
-                shifted_line =
-                    data_mem[lookup_index] >> (weight_index * 4);
-                selected_weight =
-                    {{4{shifted_line[3]}}, shifted_line[3:0]};
-            end
-
-            2'b10: begin
-                shifted_line =
-                    data_mem[lookup_index] >> (weight_index * 8);
-                selected_weight = shifted_line[7:0];
-            end
-
-            default: begin
-                selected_weight = 8'd0;
-            end
+            2'b00: selected_weight =
+                {{6{extracted_bits[1]}}, extracted_bits[1:0]};
+            2'b01: selected_weight =
+                {{4{extracted_bits[3]}}, extracted_bits[3:0]};
+            2'b10: selected_weight = extracted_bits;
+            default: selected_weight = 8'd0;
         endcase
     end
 
