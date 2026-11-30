@@ -41,9 +41,9 @@ async def address(dut, addr, index=0):
 
 
 async def refill(dut, mode, values):
-    assert len(values) == 8
+    assert len(values) == 4
 
-    # Send eight consecutive LOAD bytes.
+    # Send four consecutive LOAD bytes.
     # The cache must not receive idle cycles during refill.
     for i, value in enumerate(values):
         await FallingEdge(dut.clk)
@@ -52,7 +52,7 @@ async def refill(dut, mode, values):
             (LOAD << 5)
             | (mode << 3)
             | (1 << 2)
-            | (int(i == 7) << 1)
+            | (int(i == 3) << 1)
             | int(i == 0)
         )
         dut.uio_in.value = value
@@ -116,7 +116,7 @@ async def test_weight_cache(dut):
     # TEST 2: INT8 refill and signed weight.
     await refill(
         dut, INT8,
-        [255, 2, 3, 4, 5, 6, 7, 8]
+        [255, 2, 3, 4]
     )
 
     await address(dut, 3, 0)
@@ -132,10 +132,10 @@ async def test_weight_cache(dut):
     dut._log.info("PASS: INT8 refill and hit")
 
     # TEST 3: INT8 last weight.
-    await address(dut, 3, 7)
+    await address(dut, 3, 3)
     await execute(dut)
 
-    assert await read_result(dut) == 8, (
+    assert await read_result(dut) == 4, (
         "INT8 index test failed"
     )
     dut._log.info("PASS: INT8 indexing")
@@ -145,7 +145,7 @@ async def test_weight_cache(dut):
 
     await refill(
         dut, INT4,
-        [0x1F, 0, 0, 0, 0, 0, 0, 0]
+        [0x1F, 0, 0, 0]
     )
 
     await execute(dut)
@@ -167,7 +167,7 @@ async def test_weight_cache(dut):
 
     await refill(
         dut, INT2,
-        [0x0B, 0, 0, 0, 0, 0, 0, 0]
+        [0x0B, 0, 0, 0]
     )
 
     await execute(dut)
@@ -194,7 +194,7 @@ async def test_weight_cache(dut):
     dut._log.info("PASS: Tag conflict")
 
     # TEST 7: Invalid INT8 weight index.
-    await address(dut, 3, 8)
+    await address(dut, 3, 4)
     status = await execute(dut)
 
     assert status & 0x08, (

@@ -12,7 +12,7 @@ module tt_um_weight_cache (
     input  wire       rst_n
 );
 
-    // Initial architecture: 4 lines x 64 data bits.
+    // Initial architecture: 4 lines x 32 data bits.
     // Precision: 00=INT2, 01=INT4, 10=INT8.
 
     localparam [2:0]
@@ -36,7 +36,7 @@ module tt_um_weight_cache (
     wire last_cmd = ui_in[1];
     wire start_cmd = ui_in[0];
 
-    reg [63:0] data_mem [0:3];
+    reg [31:0] data_mem [0:3];
     reg [5:0] tag_mem [0:3];
     reg [1:0] fmt_mem [0:3];
     reg [3:0] valid_mem;
@@ -45,8 +45,8 @@ module tt_um_weight_cache (
     reg [4:0] weight_index;
 
     reg [1:0] state;
-    reg [2:0] refill_count;
-    reg [63:0] refill_buffer;
+    reg [1:0] refill_count;
+    reg [31:0] refill_buffer;
     reg [8:0] refill_address;
     reg [1:0] refill_mode;
 
@@ -59,7 +59,7 @@ module tt_um_weight_cache (
 
     reg [7:0] output_reg;
     reg [7:0] selected_weight;
-    reg [63:0] shifted_line;
+    reg [31:0] shifted_line;
 
     reg [1:0] lookup_index;
     reg [5:0] lookup_tag;
@@ -88,7 +88,7 @@ module tt_um_weight_cache (
         ready
     };
 
-    reg [5:0] bit_offset;
+    reg [4:0] bit_offset;
     reg [7:0] extracted_bits;
 
     always @(*) begin
@@ -97,10 +97,10 @@ module tt_um_weight_cache (
         lookup_mode = fmt_mem[lookup_index];
 
         case (lookup_mode)
-            2'b00: bit_offset = {weight_index, 1'b0};
-            2'b01: bit_offset = {weight_index[3:0], 2'b00};
-            2'b10: bit_offset = {weight_index[2:0], 3'b000};
-            default: bit_offset = 6'd0;
+            2'b00: bit_offset = {weight_index[3:0], 1'b0};
+            2'b01: bit_offset = {weight_index[2:0], 2'b00};
+            2'b10: bit_offset = {weight_index[1:0], 3'b000};
+            default: bit_offset = 5'd0;
         endcase
 
         shifted_line = data_mem[lookup_index] >> bit_offset;
@@ -122,8 +122,8 @@ module tt_um_weight_cache (
             address_reg <= 9'd0;
             weight_index <= 5'd0;
             state <= S_IDLE;
-            refill_count <= 3'd0;
-            refill_buffer <= 64'd0;
+            refill_count <= 2'd0;
+            refill_buffer <= 32'd0;
             refill_address <= 9'd0;
             refill_mode <= 2'b00;
             result_reg <= 8'd0;
@@ -135,7 +135,7 @@ module tt_um_weight_cache (
             done_reg <= 1'b0;
 
             for (i = 0; i < 4; i = i + 1) begin
-                data_mem[i] <= 64'd0;
+                data_mem[i] <= 32'd0;
                 tag_mem[i] <= 6'd0;
                 fmt_mem[i] <= 2'b00;
             end
@@ -173,8 +173,8 @@ module tt_um_weight_cache (
                                     mode != 2'b11) begin
                                     refill_address <= address_reg;
                                     refill_mode <= mode;
-                                    refill_buffer <= {uio_in, 56'd0};
-                                    refill_count <= 3'd1;
+                                    refill_buffer <= {uio_in, 24'd0};
+                                    refill_count <= 2'd1;
                                     state <= S_REFILL;
                                     data_valid_reg <= 1'b0;
                                 end else begin
@@ -188,11 +188,11 @@ module tt_um_weight_cache (
                                 end else if (valid_mem[address_index] &&
                                     tag_mem[address_index] == address_tag) begin
 
-                                    if ((lookup_mode == 2'b00) ||
+                                    if ((lookup_mode == 2'b00 && weight_index < 16) ||
                                         (lookup_mode == 2'b01 &&
-                                         weight_index < 16) ||
+                                         weight_index < 4) ||
                                         (lookup_mode == 2'b10 &&
-                                         weight_index < 8)) begin
+                                         weight_index < 4)) begin
                                         result_reg <= selected_weight;
                                         hit_reg <= 1'b1;
                                         miss_reg <= 1'b0;
@@ -259,11 +259,11 @@ module tt_um_weight_cache (
                     if (valid_cmd && opcode == OP_LOAD &&
                         mode == refill_mode) begin
 
-                        if (refill_count == 3'd7 && last_cmd &&
+                        if (refill_count == 2'd3 && last_cmd &&
                             !start_cmd) begin
 
                             data_mem[refill_address[1:0]] <=
-                                {uio_in, refill_buffer[63:8]};
+                                {uio_in, refill_buffer[31:8]};
                             tag_mem[refill_address[1:0]] <=
                                 refill_address[7:2];
                             fmt_mem[refill_address[1:0]] <= refill_mode;
@@ -271,12 +271,12 @@ module tt_um_weight_cache (
 
                             state <= S_IDLE;
                             done_reg <= 1'b1;
-                            refill_count <= 3'd0;
+                            refill_count <= 2'd0;
 
-                        end else if (refill_count < 3'd7 &&
+                        end else if (refill_count < 2'd3 &&
                                      !start_cmd && !last_cmd) begin
                             refill_buffer <=
-                                {uio_in, refill_buffer[63:8]};
+                                {uio_in, refill_buffer[31:8]};
                             refill_count <= refill_count + 1'b1;
                         end else begin
                             error_reg <= 1'b1;
