@@ -137,6 +137,27 @@ module tt_um_weight_cache (
         endcase
     end
 
+
+    // Experiment 4: independent refill-buffer update control.
+    wire refill_start = ena && (state == S_IDLE) &&
+                        valid_cmd && (opcode == OP_LOAD) &&
+                        start_cmd && !last_cmd && (mode != 2'b11);
+
+    wire refill_shift = ena && (state == S_REFILL) &&
+                        valid_cmd && (opcode == OP_LOAD) &&
+                        (mode == refill_mode) &&
+                        (refill_count < 2'd3) &&
+                        !start_cmd && !last_cmd;
+
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n)
+            refill_buffer <= 32'd0;
+        else if (refill_start)
+            refill_buffer <= {uio_in, 24'd0};
+        else if (refill_shift)
+            refill_buffer <= {uio_in, refill_buffer[31:8]};
+    end
+
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             valid_mem <= 4'b0;
@@ -145,7 +166,7 @@ module tt_um_weight_cache (
             weight_index <= 5'd0;
             state <= S_IDLE;
             refill_count <= 2'd0;
-            refill_buffer <= 32'd0;
+
             refill_address <= 9'd0;
             refill_mode <= 2'b00;
             result_reg <= 8'd0;
@@ -196,7 +217,7 @@ module tt_um_weight_cache (
                                     mode != 2'b11) begin
                                     refill_address <= address_reg;
                                     refill_mode <= mode;
-                                    refill_buffer <= {uio_in, 24'd0};
+        
                                     refill_count <= 2'd1;
                                     state <= S_REFILL;
                                     data_valid_reg <= 1'b0;
@@ -298,8 +319,7 @@ module tt_um_weight_cache (
 
                         end else if (refill_count < 2'd3 &&
                                      !start_cmd && !last_cmd) begin
-                            refill_buffer <=
-                                {uio_in, refill_buffer[31:8]};
+
                             refill_count <= refill_count + 1'b1;
                         end else begin
                             error_reg <= 1'b1;
