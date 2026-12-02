@@ -66,6 +66,25 @@ module tt_um_weight_cache (
     reg [5:0] lookup_tag;
     reg [1:0] lookup_mode;
 
+    // Shared refill-completion decode, with one write enable per cache line.
+    wire refill_commit = ena && (state == S_REFILL) && valid_cmd &&
+                         (opcode == OP_LOAD) && (mode == refill_mode) &&
+                         (refill_count == 2'd3) && last_cmd && !start_cmd;
+
+    genvar line;
+    generate
+        for (line = 0; line < 4; line = line + 1) begin : g_tag_write
+            wire tag_write_en = refill_commit &&
+                                (refill_address[1:0] == line);
+            always @(posedge clk or negedge rst_n) begin
+                if (!rst_n)
+                    tag_mem[line] <= 6'd0;
+                else if (tag_write_en)
+                    tag_mem[line] <= refill_address[7:2];
+            end
+        end
+    endgenerate
+
     integer i;
 
     wire [1:0] address_index = address_reg[1:0];
@@ -157,7 +176,6 @@ module tt_um_weight_cache (
 
             for (i = 0; i < 4; i = i + 1) begin
                 data_mem[i] <= 32'd0;
-                tag_mem[i] <= 6'd0;
                 fmt_mem[i] <= 2'b00;
             end
         end else if (ena) begin
@@ -292,8 +310,6 @@ module tt_um_weight_cache (
 
                             data_mem[refill_address[1:0]] <=
                                 {uio_in, refill_buffer[31:8]};
-                            tag_mem[refill_address[1:0]] <=
-                                refill_address[7:2];
                             fmt_mem[refill_address[1:0]] <= refill_mode;
                             valid_mem[refill_address[1:0]] <= 1'b1;
 
