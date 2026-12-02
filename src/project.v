@@ -66,10 +66,6 @@ module tt_um_weight_cache (
     reg [1:0] lookup_index;
     reg [5:0] lookup_tag;
     reg [1:0] lookup_mode;
-    reg [5:0] selected_tag;
-    reg selected_valid;
-    reg [31:0] cache_read_data;
-    reg [1:0] cache_read_fmt;
 
 
     wire [1:0] address_index = address_reg[1:0];
@@ -103,35 +99,7 @@ module tt_um_weight_cache (
     always @(*) begin
         lookup_index = address_index;
         lookup_tag = address_tag;
-        // Explicit bank selection isolates address-index decode from
-        // tag comparison and cache data read muxing.
-        case (address_index)
-            2'd0: begin
-                selected_tag = tag_mem[0];
-                selected_valid = valid_mem[0];
-                cache_read_data = data_mem[0];
-                cache_read_fmt = fmt_mem[0];
-            end
-            2'd1: begin
-                selected_tag = tag_mem[1];
-                selected_valid = valid_mem[1];
-                cache_read_data = data_mem[1];
-                cache_read_fmt = fmt_mem[1];
-            end
-            2'd2: begin
-                selected_tag = tag_mem[2];
-                selected_valid = valid_mem[2];
-                cache_read_data = data_mem[2];
-                cache_read_fmt = fmt_mem[2];
-            end
-            default: begin
-                selected_tag = tag_mem[3];
-                selected_valid = valid_mem[3];
-                cache_read_data = data_mem[3];
-                cache_read_fmt = fmt_mem[3];
-            end
-        endcase
-        lookup_mode = cache_read_fmt;
+        lookup_mode = fmt_mem[lookup_index];
 
         case (exec_mode)
             2'b00: byte_index = weight_index[3:2];
@@ -235,16 +203,16 @@ module tt_um_weight_cache (
                             OP_EXEC: begin
                                 if (start_cmd || last_cmd) begin
                                     error_reg <= 1'b1;
-                                end else if (selected_valid &&
-                                    selected_tag == address_tag) begin
+                                end else if (valid_mem[address_index] &&
+                                    tag_mem[address_index] == address_tag) begin
 
                                     if ((lookup_mode == 2'b00 && weight_index < 16) ||
                                         (lookup_mode == 2'b01 &&
                                          weight_index < 8) ||
                                         (lookup_mode == 2'b10 &&
                                          weight_index < 4)) begin
-                                        selected_line <= cache_read_data;
-                                        exec_mode <= cache_read_fmt;
+                                        selected_line <= data_mem[address_index];
+                                        exec_mode <= fmt_mem[address_index];
                                         state <= S_EXEC;
                                     end else begin
                                         error_reg <= 1'b1;
