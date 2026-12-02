@@ -50,6 +50,7 @@ module tt_um_weight_cache (
     reg [31:0] refill_buffer;
     reg [8:0] refill_address;
     reg [1:0] refill_mode;
+    reg refill_active;
 
     reg [7:0] result_reg;
     reg hit_reg;
@@ -144,6 +145,7 @@ module tt_um_weight_cache (
             refill_buffer <= 32'd0;
             refill_address <= 9'd0;
             refill_mode <= 2'b00;
+            refill_active <= 1'b0;
             result_reg <= 8'd0;
             selected_line <= 32'd0;
             exec_mode <= 2'd0;
@@ -191,6 +193,7 @@ module tt_um_weight_cache (
                                     refill_buffer <= {uio_in, 24'd0};
                                     refill_count <= 2'd1;
                                     state <= S_REFILL;
+                                    refill_active <= 1'b1;
                                     data_valid_reg <= 1'b0;
                                 end else begin
                                     error_reg <= 1'b1;
@@ -287,6 +290,7 @@ module tt_um_weight_cache (
                             valid_mem[refill_address[1:0]] <= 1'b1;
 
                             state <= S_IDLE;
+                            refill_active <= 1'b0;
                             done_reg <= 1'b1;
                             refill_count <= 2'd0;
 
@@ -298,10 +302,12 @@ module tt_um_weight_cache (
                         end else begin
                             error_reg <= 1'b1;
                             state <= S_IDLE;
+                            refill_active <= 1'b0;
                         end
                     end else begin
                         error_reg <= 1'b1;
                         state <= S_IDLE;
+                        refill_active <= 1'b0;
                     end
                 end
 
@@ -324,7 +330,7 @@ module tt_um_weight_cache (
     // Cache payload/tag/format bits need no reset: valid_mem is reset and
     // invalid lines are never read by the externally observable execution path.
     // Isolate the memory write path from the asynchronously reset control FSM.
-    wire refill_commit = ena && (state == S_REFILL) && valid_cmd &&
+    wire refill_commit = ena && refill_active && valid_cmd &&
                          (opcode == OP_LOAD) && (mode == refill_mode) &&
                          (refill_count == 2'd3) && last_cmd && !start_cmd;
 
