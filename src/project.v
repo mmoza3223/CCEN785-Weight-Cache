@@ -290,12 +290,34 @@ module tt_um_weight_cache (
                         if (refill_count == 2'd3 && last_cmd &&
                             !start_cmd) begin
 
-                            data_mem[refill_address[1:0]] <=
-                                {uio_in, refill_buffer[31:8]};
-                            tag_mem[refill_address[1:0]] <=
-                                refill_address[7:2];
-                            fmt_mem[refill_address[1:0]] <= refill_mode;
-                            valid_mem[refill_address[1:0]] <= 1'b1;
+                            // Decode the selected cache line explicitly.
+                            // All writes occur on the same completion edge.
+                            case (refill_address[1:0])
+                                2'd0: begin
+                                    data_mem[0] <= {uio_in, refill_buffer[31:8]};
+                                    tag_mem[0] <= refill_address[7:2];
+                                    fmt_mem[0] <= refill_mode;
+                                    valid_mem[0] <= 1'b1;
+                                end
+                                2'd1: begin
+                                    data_mem[1] <= {uio_in, refill_buffer[31:8]};
+                                    tag_mem[1] <= refill_address[7:2];
+                                    fmt_mem[1] <= refill_mode;
+                                    valid_mem[1] <= 1'b1;
+                                end
+                                2'd2: begin
+                                    data_mem[2] <= {uio_in, refill_buffer[31:8]};
+                                    tag_mem[2] <= refill_address[7:2];
+                                    fmt_mem[2] <= refill_mode;
+                                    valid_mem[2] <= 1'b1;
+                                end
+                                2'd3: begin
+                                    data_mem[3] <= {uio_in, refill_buffer[31:8]};
+                                    tag_mem[3] <= refill_address[7:2];
+                                    fmt_mem[3] <= refill_mode;
+                                    valid_mem[3] <= 1'b1;
+                                end
+                            endcase
 
                             state <= S_IDLE;
                             done_reg <= 1'b1;
