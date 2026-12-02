@@ -24,11 +24,12 @@ module tt_um_weight_cache (
         OP_CLEAR  = 3'b101,
         OP_DIAG   = 3'b110;
 
-    localparam [1:0]
-        S_IDLE = 2'd0,
-        S_REFILL = 2'd1,
-        S_TURN = 2'd2,
-        S_OUTPUT = 2'd3;
+    localparam [2:0]
+        S_IDLE = 3'd0,
+        S_REFILL = 3'd1,
+        S_TURN = 3'd2,
+        S_OUTPUT = 3'd3,
+        S_EXEC = 3'd4;
 
     wire [2:0] opcode = ui_in[7:5];
     wire [1:0] mode = ui_in[4:3];
@@ -44,7 +45,7 @@ module tt_um_weight_cache (
     reg [8:0] address_reg;
     reg [4:0] weight_index;
 
-    reg [1:0] state;
+    reg [2:0] state;
     reg [1:0] refill_count;
     reg [31:0] refill_buffer;
     reg [8:0] refill_address;
@@ -90,6 +91,7 @@ module tt_um_weight_cache (
 
     reg [1:0] byte_index;
     reg [31:0] selected_line;
+    reg [1:0] exec_mode;
     reg [7:0] selected_byte;
     reg [3:0] selected_nibble;
     reg [1:0] selected_pair;
@@ -99,9 +101,7 @@ module tt_um_weight_cache (
         lookup_tag = address_tag;
         lookup_mode = fmt_mem[lookup_index];
 
-        selected_line = data_mem[lookup_index];
-
-        case (lookup_mode)
+        case (exec_mode)
             2'b00: byte_index = weight_index[3:2];
             2'b01: byte_index = weight_index[2:1];
             2'b10: byte_index = weight_index[1:0];
@@ -125,7 +125,7 @@ module tt_um_weight_cache (
             default: selected_pair = selected_byte[7:6];
         endcase
 
-        case (lookup_mode)
+        case (exec_mode)
             2'b00: selected_weight =
                 {{6{selected_pair[1]}}, selected_pair};
             2'b01: selected_weight =
@@ -146,6 +146,8 @@ module tt_um_weight_cache (
             refill_address <= 9'd0;
             refill_mode <= 2'b00;
             result_reg <= 8'd0;
+            selected_line <= 32'd0;
+            exec_mode <= 2'd0;
             output_reg <= 8'd0;
             hit_reg <= 1'b0;
             miss_reg <= 1'b0;
@@ -212,11 +214,9 @@ module tt_um_weight_cache (
                                          weight_index < 8) ||
                                         (lookup_mode == 2'b10 &&
                                          weight_index < 4)) begin
-                                        result_reg <= selected_weight;
-                                        hit_reg <= 1'b1;
-                                        miss_reg <= 1'b0;
-                                        data_valid_reg <= 1'b1;
-                                        done_reg <= 1'b1;
+                                        selected_line <= data_mem[address_index];
+                                        exec_mode <= fmt_mem[address_index];
+                                        state <= S_EXEC;
                                     end else begin
                                         error_reg <= 1'b1;
                                         data_valid_reg <= 1'b0;
@@ -272,6 +272,15 @@ module tt_um_weight_cache (
                             default: error_reg <= 1'b1;
                         endcase
                     end
+                end
+
+                S_EXEC: begin
+                    result_reg <= selected_weight;
+                    hit_reg <= 1'b1;
+                    miss_reg <= 1'b0;
+                    data_valid_reg <= 1'b1;
+                    done_reg <= 1'b1;
+                    state <= S_IDLE;
                 end
 
                 S_REFILL: begin

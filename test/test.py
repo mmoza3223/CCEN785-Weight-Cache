@@ -66,6 +66,8 @@ async def refill(dut, mode, values):
 
 async def execute(dut):
     await send(dut, EXEC)
+    await ClockCycles(dut.clk, 1)
+    await Timer(1, unit="ns")
     return int(dut.uo_out.value)
 
 
