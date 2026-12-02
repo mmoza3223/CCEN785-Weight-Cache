@@ -335,7 +335,7 @@ module tt_um_weight_cache (
                          (refill_count == 2'd3) && last_cmd && !start_cmd;
 
     always @(posedge clk) begin
-        if (refill_commit) begin
+        if (rst_n && refill_commit) begin
             data_mem[refill_address[1:0]] <= {uio_in, refill_buffer[31:8]};
             tag_mem[refill_address[1:0]] <= refill_address[7:2];
             fmt_mem[refill_address[1:0]] <= refill_mode;
