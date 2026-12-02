@@ -163,14 +163,6 @@ module tt_um_weight_cache (
         end else if (ena) begin
             done_reg <= 1'b0;
 
-            // Speculative intermediate-byte capture: an invalid command
-            // aborts the refill, so its temporary buffer contents are unused.
-            // Keeping command/mode validation out of this register enable
-            // shortens the refill_mode -> refill_buffer combinational path.
-            if (state == S_REFILL && refill_count < 2'd3 &&
-                !start_cmd && !last_cmd)
-                refill_buffer <= {uio_in, refill_buffer[31:8]};
-
             case (state)
                 S_IDLE: begin
                     if (valid_cmd) begin
@@ -311,8 +303,8 @@ module tt_um_weight_cache (
 
                         end else if (refill_count < 2'd3 &&
                                      !start_cmd && !last_cmd) begin
-                            // Buffer capture occurs above, independent of
-                            // command validation; only valid bytes advance.
+                            refill_buffer <=
+                                {uio_in, refill_buffer[31:8]};
                             refill_count <= refill_count + 1'b1;
                         end else begin
                             error_reg <= 1'b1;
