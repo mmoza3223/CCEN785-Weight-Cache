@@ -45,7 +45,7 @@ module tt_um_weight_cache (
     reg [8:0] address_reg;
     reg [4:0] weight_index;
 
-    (* fsm_encoding = "none" *) reg [2:0] state;
+    reg [2:0] state;
     reg [1:0] refill_count;
     reg [31:0] refill_buffer;
     reg [8:0] refill_address;
