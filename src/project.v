@@ -50,7 +50,6 @@ module tt_um_weight_cache (
     reg [31:0] refill_buffer;
     reg [8:0] refill_address;
     reg [1:0] refill_mode;
-    reg refill_write_armed;
 
     reg [7:0] result_reg;
     reg hit_reg;
@@ -146,7 +145,6 @@ module tt_um_weight_cache (
             refill_buffer <= 32'd0;
             refill_address <= 9'd0;
             refill_mode <= 2'b00;
-            refill_write_armed <= 1'b0;
             result_reg <= 8'd0;
             selected_line <= 32'd0;
             exec_mode <= 2'd0;
@@ -159,6 +157,7 @@ module tt_um_weight_cache (
 
             for (i = 0; i < 4; i = i + 1) begin
                 data_mem[i] <= 32'd0;
+                tag_mem[i] <= 6'd0;
                 fmt_mem[i] <= 2'b00;
             end
         end else if (ena) begin
@@ -197,7 +196,6 @@ module tt_um_weight_cache (
                                     refill_mode <= mode;
                                     refill_buffer <= {uio_in, 24'd0};
                                     refill_count <= 2'd1;
-                                    refill_write_armed <= 1'b0;
                                     state <= S_REFILL;
                                     data_valid_reg <= 1'b0;
                                 end else begin
@@ -294,30 +292,27 @@ module tt_um_weight_cache (
 
                             data_mem[refill_address[1:0]] <=
                                 {uio_in, refill_buffer[31:8]};
+                            tag_mem[refill_address[1:0]] <=
+                                refill_address[7:2];
                             fmt_mem[refill_address[1:0]] <= refill_mode;
                             valid_mem[refill_address[1:0]] <= 1'b1;
 
                             state <= S_IDLE;
                             done_reg <= 1'b1;
                             refill_count <= 2'd0;
-                            refill_write_armed <= 1'b0;
 
                         end else if (refill_count < 2'd3 &&
                                      !start_cmd && !last_cmd) begin
                             refill_buffer <=
                                 {uio_in, refill_buffer[31:8]};
                             refill_count <= refill_count + 1'b1;
-                            if (refill_count == 2'd2)
-                                refill_write_armed <= 1'b1;
                         end else begin
                             error_reg <= 1'b1;
                             state <= S_IDLE;
-                            refill_write_armed <= 1'b0;
                         end
                     end else begin
                         error_reg <= 1'b1;
                         state <= S_IDLE;
-                        refill_write_armed <= 1'b0;
                     end
                 end
 
@@ -334,22 +329,6 @@ module tt_um_weight_cache (
                     error_reg <= 1'b1;
                 end
             endcase
-        end
-    end
-
-    // Dedicated cache-tag write path. The registered arm bit is asserted
-    // when the third refill byte has been accepted; it remains asserted
-    // until the final byte is accepted or the refill is aborted.
-    // This avoids decoding the FSM state on the tag-register D path.
-    integer tag_i;
-    always @(posedge clk or negedge rst_n) begin
-        if (!rst_n) begin
-            for (tag_i = 0; tag_i < 4; tag_i = tag_i + 1)
-                tag_mem[tag_i] <= 6'd0;
-        end else if (ena && refill_write_armed && valid_cmd &&
-                     opcode == OP_LOAD && mode == refill_mode &&
-                     last_cmd && !start_cmd) begin
-            tag_mem[refill_address[1:0]] <= refill_address[7:2];
         end
     end
 
