@@ -66,7 +66,6 @@ module tt_um_weight_cache (
     reg [5:0] lookup_tag;
     reg [1:0] lookup_mode;
 
-    integer i;
 
     wire [1:0] address_index = address_reg[1:0];
     wire [5:0] address_tag = address_reg[7:2];
@@ -155,11 +154,6 @@ module tt_um_weight_cache (
             error_reg <= 1'b0;
             done_reg <= 1'b0;
 
-            for (i = 0; i < 4; i = i + 1) begin
-                data_mem[i] <= 32'd0;
-                tag_mem[i] <= 6'd0;
-                fmt_mem[i] <= 2'b00;
-            end
         end else if (ena) begin
             done_reg <= 1'b0;
 
@@ -290,11 +284,6 @@ module tt_um_weight_cache (
                         if (refill_count == 2'd3 && last_cmd &&
                             !start_cmd) begin
 
-                            data_mem[refill_address[1:0]] <=
-                                {uio_in, refill_buffer[31:8]};
-                            tag_mem[refill_address[1:0]] <=
-                                refill_address[7:2];
-                            fmt_mem[refill_address[1:0]] <= refill_mode;
                             valid_mem[refill_address[1:0]] <= 1'b1;
 
                             state <= S_IDLE;
@@ -329,6 +318,21 @@ module tt_um_weight_cache (
                     error_reg <= 1'b1;
                 end
             endcase
+        end
+    end
+
+    // Cache payload/tag/format bits need no reset: valid_mem is reset and
+    // invalid lines are never read by the externally observable execution path.
+    // Isolate the memory write path from the asynchronously reset control FSM.
+    wire refill_commit = ena && (state == S_REFILL) && valid_cmd &&
+                         (opcode == OP_LOAD) && (mode == refill_mode) &&
+                         (refill_count == 2'd3) && last_cmd && !start_cmd;
+
+    always @(posedge clk) begin
+        if (rst_n && refill_commit) begin
+            data_mem[refill_address[1:0]] <= {uio_in, refill_buffer[31:8]};
+            tag_mem[refill_address[1:0]] <= refill_address[7:2];
+            fmt_mem[refill_address[1:0]] <= refill_mode;
         end
     end
 
