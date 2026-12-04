@@ -29,7 +29,8 @@ module tt_um_weight_cache (
         S_REFILL = 3'd1,
         S_TURN = 3'd2,
         S_OUTPUT = 3'd3,
-        S_EXEC = 3'd4;
+        S_EXEC = 3'd4,
+        S_COMMIT = 3'd5;
 
     wire [2:0] opcode = ui_in[7:5];
     wire [1:0] mode = ui_in[4:3];
@@ -51,6 +52,8 @@ module tt_um_weight_cache (
     reg [8:0] refill_address;
     reg [1:0] refill_mode;
     reg refill_active;
+    reg [3:0] pending_write;
+    reg [7:0] final_refill_byte;
 
     reg [7:0] result_reg;
     reg hit_reg;
@@ -146,6 +149,8 @@ module tt_um_weight_cache (
             refill_address <= 9'd0;
             refill_mode <= 2'b00;
             refill_active <= 1'b0;
+            pending_write <= 4'b0000;
+            final_refill_byte <= 8'd0;
             result_reg <= 8'd0;
             selected_line <= 32'd0;
             exec_mode <= 2'd0;
@@ -287,9 +292,9 @@ module tt_um_weight_cache (
                         if (refill_count == 2'd3 && last_cmd &&
                             !start_cmd) begin
 
-                            valid_mem[refill_address[1:0]] <= 1'b1;
-
-                            state <= S_IDLE;
+                            final_refill_byte <= uio_in;
+                            pending_write <= (4'b0001 << refill_address[1:0]);
+                            state <= S_COMMIT;
                             refill_active <= 1'b0;
                             done_reg <= 1'b1;
                             refill_count <= 2'd0;
@@ -311,6 +316,12 @@ module tt_um_weight_cache (
                     end
                 end
 
+                S_COMMIT: begin
+                    valid_mem[refill_address[1:0]] <= 1'b1;
+                    pending_write <= 4'b0000;
+                    state <= S_IDLE;
+                end
+
                 S_TURN: begin
                     state <= S_OUTPUT;
                 end
@@ -327,20 +338,21 @@ module tt_um_weight_cache (
         end
     end
 
-    // Cache payload/tag/format bits need no reset: valid_mem is reset and
-    // invalid lines are never read by the externally observable execution path.
-    // Isolate the memory write path from the asynchronously reset control FSM.
-    wire refill_commit = ena && refill_active && valid_cmd &&
-                         (opcode == OP_LOAD) && (mode == refill_mode) &&
-                         (refill_count == 2'd3) && last_cmd && !start_cmd;
-
-    always @(posedge clk) begin
-        if (rst_n && refill_commit) begin
-            data_mem[refill_address[1:0]] <= {uio_in, refill_buffer[31:8]};
-            tag_mem[refill_address[1:0]] <= refill_address[7:2];
-            fmt_mem[refill_address[1:0]] <= refill_mode;
+    // Registered, per-line write strobes break the long combinational
+    // reset/refill-decode-to-memory-enable timing path.
+    // Memory contents are don't-care until valid_mem is set.
+    genvar line;
+    generate
+        for (line = 0; line < 4; line = line + 1) begin : bank_write
+            always @(posedge clk) begin
+                if (pending_write[line]) begin
+                    data_mem[line] <= {final_refill_byte, refill_buffer[31:8]};
+                    tag_mem[line] <= refill_address[7:2];
+                    fmt_mem[line] <= refill_mode;
+                end
+            end
         end
-    end
+    endgenerate
 
     wire _unused = &{1'b0};
 
